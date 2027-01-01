@@ -11,9 +11,36 @@ You can then have the answers scored and compare the two groups on your own work
 - The hook only advises. It cannot switch the model of a running session.
 - If anything fails, the hook exits 0 and your prompt goes through.
 
-> **Status: first release, benefit not proven.** Savings have not been measured, and the effect on answer quality is unknown: the trial was too small.
-> The author's own trial ended early, with 38 eligible prompts, 8 of them with advice shown.
+```text
+You:      rename this variable to total        (session on Opus)
+Advisor:  Routine task: consider delegating it to a subagent
+          with model claude-haiku-5-5 and low effort.
+```
+
+The advice goes to Claude as extra context, next to your prompt.
+
+> **Status: first release, benefit not proven.** Savings have not been measured, and the effect on answer quality is unknown.
+> In the author's own trial, up to 28 December 2026, 62 prompts were eligible and 29 of them had advice shown.
+> 40 answers could be scored, 19 with advice and 21 without, in two passes by an AI judge. One pass put the advice group behind by 0.04 points on a 1 to 4 scale, the other put it ahead by 0.16.
 > Treat this as a tool for running the experiment, not as evidence that routing pays off.
+
+## Quick start
+
+1. Get the code and install it:
+
+   ```sh
+   git clone https://github.com/Luigigreco/claude-code-model-advisor.git
+   cd claude-code-model-advisor
+   python3 install.py
+   ```
+
+2. Merge the block it prints into `~/.claude/settings.json`, next to any hooks you already have.
+3. In `~/.claude/model-router/config.json`, change `"phase": "observe"` to `"phase": "trial"`. About half of your sessions will now see advice.
+4. Work as usual, then [compare the two groups](#reports).
+
+Requirements and options are in [Get the code](#get-the-code) and [Install](#install).
+
+`model-router` is the project's earlier name. The install folder and the Python package still use it.
 
 ## Why this one
 
@@ -24,8 +51,6 @@ Many routers publish their own benchmark. This one lets you test the advice on y
 - **Small enough to read.** The hook is about 600 lines of Python, with no dependencies and no network calls.
 
 It is not the most capable router, and it has not been shown to save money. If you want automatic switching, choose [another project](#similar-projects).
-
-**Language:** the classifier understands English and Italian. Advice and installer output are in English. These are still in Italian: messages and `--help` of the report tools, messages of `purity.py`, most code comments, the notes in `router-map.json`, and two fixed words in the report data, `giudicato` and `[MODELLO]`.
 
 ## How it works
 
@@ -48,7 +73,10 @@ Classification uses keywords and word counts, with no LLM call.
 Keywords are crude. After that `context` opening check, a `frontier` word wins wherever it appears, so "rename the strategy class" counts as `frontier`.
 
 The exact models live in `router-map.json`, with a source link or a stated assumption for each choice.
+The map still names Sonnet 5.5 and Opus 5.5, the models used in the author's trial. For newer versions, see [Change the models](#change-the-models).
 The word-count thresholds are assumptions too. Calibrate them on your own logs.
+
+**Language:** the classifier understands English and Italian. Advice and installer output are in English. These are still in Italian: messages and `--help` of the report tools, messages of `purity.py`, most code comments, the notes in `router-map.json`, and two fixed words in the report data, `giudicato` and `[MODELLO]`.
 
 ## The experiment
 
@@ -196,6 +224,16 @@ Claude Code deletes old transcripts (`cleanupPeriodDays` setting). Finish judgin
 **These files contain your prompts and Claude's answers in clear text.** Only model names are masked.
 A secret typed into a prompt stays readable. Files are created with 0600 permissions. Do not commit them.
 
+## Share your results
+
+One person's trial is too small to settle the question. If you run one, open an [issue](https://github.com/Luigigreco/claude-code-model-advisor/issues) with:
+
+- the number of scored answers in each group, and the mean scores from `arm_results`
+- who judged, human or model, and on what scale
+- anything you changed in the map
+
+"No difference" is a useful result too. Paste only the numbers, never the report files: they contain your prompts.
+
 ## What the hook logs
 
 One JSON line per prompt, in `~/.claude/model-router/logs/router.jsonl`. The prompt text is never written, only its SHA-256.
@@ -244,6 +282,7 @@ Two of them were studied as design references, with no code copied: see `NOTICE`
 **Platform and hook**
 
 - macOS and Linux only, no Windows.
+- Grok Build also loads Claude Code hooks by default, but its guide says it discards the advice of this kind of hook. Its sessions could then be logged as if advice had been shown. If you use both, turn off Claude hooks there: `[compat.claude] hooks = false` in `~/.grok/config.toml`.
 - `MODEL_ROUTER_HOME` must be an absolute path: the hook does not expand `~` or relative paths.
 - Without a `router-map.json` in the router folder, both the map and `router-map.local.json` are read from `model_router/`, which reinstalling replaces.
 - The hook reads standard input without a size limit, and the printed block sets no timeout.
