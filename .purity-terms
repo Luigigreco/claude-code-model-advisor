@@ -1,0 +1,16 @@
+# Solo regole generiche: percorsi personali, forme dei token e delle chiavi.
+# I termini specifici di un progetto stanno in un file locale fuori dal repo
+# (PURITY_EXTRA o --extra). Una regola per riga.
+# Riga semplice: sottostringa, senza distinzione fra maiuscole e minuscole.
+# Riga con prefisso tilde: espressione regolare, maiuscole e minuscole distinte.
+~/Users/
+~Dropbox
+~ghp_[A-Za-z0-9]{36}
+~github_pat_[A-Za-z0-9_]{20,}
+~(?:(?<![A-Za-z0-9])|(?<=\\[nrt])|(?<=%3[Dd]))sk-[A-Za-z0-9_-]{20,}
+~gh[ousr]_[A-Za-z0-9]{36}
+~ghs_[0-9]+_[A-Za-z0-9_.-]{30,}
+~AIza[0-9A-Za-z_-]{35}
+~AKIA[0-9A-Z]{16}
+~xox[abprs]-
+~BEGIN

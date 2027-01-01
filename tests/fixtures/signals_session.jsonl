@@ -1,0 +1,19 @@
+# synthetic
+{"type": "assistant", "timestamp": "2026-01-01T00:00:01Z", "sessionId": "s-test", "message": {"id": "m1", "model": "claude-test-model", "content": [{"type": "tool_use", "id": "t1", "name": "ToolA", "input": {}}]}}
+{"type": "user", "timestamp": "2026-01-01T00:00:02Z", "sessionId": "s-test", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t1", "is_error": true, "content": "e"}]}}
+{"type": "assistant", "timestamp": "2026-01-01T00:00:03Z", "sessionId": "s-test", "message": {"id": "m2", "model": "claude-test-model", "content": [{"type": "tool_use", "id": "t2", "name": "ToolA", "input": {}}]}}
+{"type": "user", "timestamp": "2026-01-01T00:00:04Z", "sessionId": "s-test", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t2", "is_error": true, "content": "e"}]}}
+{"type": "assistant", "timestamp": "2026-01-01T00:00:05Z", "sessionId": "s-test", "message": {"id": "m3", "model": "claude-test-model", "content": [{"type": "tool_use", "id": "t3", "name": "ToolB", "input": {}}]}}
+{"type": "user", "timestamp": "2026-01-01T00:00:06Z", "sessionId": "s-test", "message": {"role": "user", "content": "no, sbagliato"}, "origin": "human", "promptSource": "typed"}
+{"type": "user", "timestamp": "2026-01-01T00:00:07Z", "sessionId": "s-test", "message": {"role": "user", "content": "no, sbagliato"}, "origin": {"kind": "peer"}, "promptSource": "typed"}
+{"type": "user", "timestamp": "2026-01-01T00:00:08Z", "sessionId": "s-test", "message": {"role": "user", "content": "no, sbagliato"}, "isMeta": true, "origin": "human", "promptSource": "typed"}
+{"type": "user", "timestamp": "2026-01-01T00:00:09Z", "sessionId": "s-test", "message": {"role": "user", "content": "ok va bene"}, "origin": "human", "promptSource": "typed"}
+{"type": "user", "timestamp": "2026-01-01T00:00:10Z", "sessionId": "s-test", "message": {"role": "user", "content": "riprova di nuovo"}, "origin": "human", "promptSource": "typed"}
+{"type": "user", "timestamp": "2026-01-01T00:00:11Z", "sessionId": "s-test", "message": {"role": "user", "content": "come dicevo prima"}, "origin": "human", "promptSource": "typed"}
+{"type": "user", "timestamp": "2026-01-01T00:00:12Z", "sessionId": "s-test", "message": {"role": "user", "content": [{"type": "text", "text": "[Request interrupted by user]"}]}}
+{"type": "user", "timestamp": "2026-01-01T00:00:13Z", "sessionId": "s-test", "message": {"role": "user", "content": [{"type": "text", "text": "messaggio normale"}]}}
+{"type": "user", "timestamp": "2026-01-01T00:00:14Z", "sessionId": "s-test", "message": {"role": "user", "content": "<command-name>/model</command-name>"}}
+{"type": "assistant", "timestamp": "2026-01-01T00:00:15Z", "sessionId": "s-test", "message": {"id": "m4", "model": "claude-test-model", "content": [{"type": "text", "text": "x"}], "stop_reason": "max_tokens"}}
+{"type": "assistant", "timestamp": "2026-01-01T00:00:16Z", "sessionId": "s-test", "message": {"id": "m5", "model": "claude-test-model", "content": [{"type": "text", "text": "x"}], "stop_reason": "end_turn"}}
+{"type": "assistant", "isSidechain": true, "timestamp": "2026-01-01T00:00:17Z", "sessionId": "s-test", "message": {"id": "side", "model": "claude-test-model", "stop_reason": "max_tokens"}}
+non json

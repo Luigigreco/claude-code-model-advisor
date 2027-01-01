@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "classes": {
+    "routine": {
+      "model": "claude-haiku-5-5",
+      "alias": "haiku",
+      "effort": "low",
+      "delivery": "delegate",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "effort_source": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "assumption": "low vale per task corti e semplici; con prompt agentici lunghi la pagina effort avverte che il modello salta controlli. Il default di Haiku 5.5 e' medium. Da calibrare sui propri log."
+    },
+    "standard": {
+      "model": "claude-sonnet-5-5",
+      "alias": "sonnet",
+      "effort": "medium",
+      "delivery": "delegate",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "effort_source": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "assumption": "medium per task agentici ben specificati; a medium Sonnet 5.5 perde circa 7 punti su SWE-bench Pro rispetto a high. Al 27/12/2026 la pagina choosing-a-model indica Opus 5.6 come partenza per la maggior parte dei carichi; questa mappa resta sui modelli usati nella prova dell'autore. Sonnet qui e' una scelta di costo, da calibrare sui propri log."
+    },
+    "hard": {
+      "model": "claude-opus-5-5",
+      "alias": "opus",
+      "effort": "high",
+      "delivery": "delegate",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "effort_source": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "assumption": "Il default di Opus 5.5 e' medium. high si regge sulla misura SWE-bench Pro della pagina effort_source (95,3% contro 92,8%, 0,29 contro 0,21 USD per task). Da calibrare sui propri log."
+    },
+    "frontier": {
+      "model": "claude-fable-5-2",
+      "alias": "fable",
+      "effort": null,
+      "delivery": "advise_model_command",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "delivery_source": "https://code.claude.com/docs/en/model-config",
+      "assumption": "Nessuna delega: il router consiglia /model e l'effort lo sceglie la sessione."
+    }
+  }
+}

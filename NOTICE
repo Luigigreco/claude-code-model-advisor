@@ -1,0 +1,14 @@
+claude-code-model-advisor
+Copyright (c) 2026 Luigi Greco
+
+This project is licensed under the MIT License (see LICENSE).
+
+The following MIT-licensed projects were studied as design references only.
+No code was copied from any of them.
+
+- IuriiTurok/auto-model-router - https://github.com/IuriiTurok/auto-model-router
+  Studied: how a router picks a model automatically from the task.
+- smaroc/model-router - https://github.com/smaroc/model-router
+  Studied: how model selection rules are expressed and applied.
+- musistudio/claude-code-router - https://github.com/musistudio/claude-code-router
+  Studied: how routing is wired into Claude Code (this project uses no proxy).

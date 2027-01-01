@@ -1,0 +1,2 @@
+# synthetic
+file pulito per i test negativi
