@@ -1,15 +1,22 @@
 # claude-code-model-advisor
 
-**A model advisor for Claude Code with a randomized control group built in.**
+**claude-code-model-advisor is a free, open-source local hook for Claude Code that classifies prompts, suggests a Claude model and an effort level, and lets you compare sessions with and without this advice through a built-in randomized control group.**
 
-It classifies each prompt, then suggests a model and an effort level for the job.
-In the `trial` phase only some of your sessions see the suggestions. The others are the control group.
-You can then have the answers scored and compare the two groups on your own work.
+## Key facts
 
-- Local `UserPromptSubmit` hook: no proxy, no API key, no network calls, no runtime dependencies.
-- Only for Anthropic's Claude models. Not affiliated with Anthropic.
-- The hook only advises. It cannot switch the model of a running session.
-- If anything fails, the hook exits 0 and your prompt goes through.
+- **What it is:** claude-code-model-advisor is a local `UserPromptSubmit` hook written in Python for Claude Code. It works with Anthropic's Claude models.
+- **Who it is for:** Developers who use Claude Code and want help choosing between Haiku, Sonnet and Opus, and people interested in evaluating language models with controlled experiments.
+- **What it does:** claude-code-model-advisor classifies prompts using keywords and word counts, with no call to a language model, and suggests a model and an effort level. The suggestion reaches Claude as extra context next to the prompt.
+- **Models:** It suggests a subagent on Haiku with low effort for routine tasks, Sonnet with medium effort for standard tasks, and Opus with high effort for hard tasks. For strategy or design-from-scratch prompts, it can suggest considering Claude Code's `/model` command. It stays silent on short, context-dependent prompts.
+- **Experiment:** In the `trial` phase, whole sessions are assigned at random to one of two groups. One group receives the advice, the other receives none. You score the answers and compare the two groups.
+- **What it does not do:** claude-code-model-advisor only advises. It cannot switch the model of a running session. It does not include a judge, and its report does not compare tokens or cost.
+- **Requirements and setup:** Python 3.11 or later, on macOS or Linux. No Windows support. Real sessions have been tested on macOS; on Linux, the automated tests have run. Install with `python3 install.py`, add the printed hook block to `~/.claude/settings.json`, and set the phase to `trial`. The default phase, `observe`, logs activity and shows no advice.
+- **Languages:** The classifier understands English and Italian prompts. Advice and installer output are in English; parts of the report tools and code comments remain in Italian.
+- **Privacy:** The hook runs locally, with no proxy, no API key and no network calls. Its log never writes the prompt text: it stores the prompt's SHA-256 hash together with metadata such as the session ID and word count. The report files contain prompts and answers in clear text, with model names masked, and should not be committed.
+- **Evidence status:** The benefit is not proven. In the author's trial, up to 28 December 2026, 62 prompts were eligible and 29 of them had advice shown. 40 answers could be scored, 19 with advice and 21 without, in two passes by an AI judge. On a scale from 1 to 4 (4 being the highest score), one pass put the advice group behind by 0.04 points and the other put it ahead by 0.16. Savings have not been measured, and the effect on answer quality is unknown.
+- **License:** MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+- **Affiliation:** claude-code-model-advisor is not affiliated with Anthropic.
+- **Release:** Version 0.0.1, released on 1 January 2027.
 
 ```text
 You:      rename this variable to total        (session on Opus)
@@ -18,11 +25,6 @@ Advisor:  Routine task: consider delegating it to a subagent
 ```
 
 The advice goes to Claude as extra context, next to your prompt.
-
-> **Status: first release, benefit not proven.** Savings have not been measured, and the effect on answer quality is unknown.
-> In the author's own trial, up to 28 December 2026, 62 prompts were eligible and 29 of them had advice shown.
-> 40 answers could be scored, 19 with advice and 21 without, in two passes by an AI judge. One pass put the advice group behind by 0.04 points on a 1 to 4 scale, the other put it ahead by 0.16.
-> Treat this as a tool for running the experiment, not as evidence that routing pays off.
 
 ## Quick start
 
@@ -277,7 +279,7 @@ Two of them were studied as design references, with no code copied: see `NOTICE`
 
 **Evidence**
 
-- Savings are not measured, and the effect on answer quality is unknown: see the status note at the top.
+- Savings are not measured, and the effect on answer quality is unknown: see [Key facts](#key-facts).
 
 **Platform and hook**
 
@@ -310,6 +312,40 @@ Two of them were studied as design references, with no code copied: see `NOTICE`
 - The CI history scan does not read commit authors or messages.
 - The secret scan finds an `sk-` key at the start of a word, after a written newline and after `%3D`. It misses other encodings such as `%20`, `%22` or `\u003d`, and keys right after a terminal color code.
 
+## Frequently asked questions
+
+### How to choose Haiku vs Sonnet vs Opus in Claude Code
+
+claude-code-model-advisor suggests Haiku with low effort for short routine tasks such as renaming, formatting or listing, Sonnet with medium effort for standard tasks, and Opus with high effort for tasks such as debugging, refactoring or architecture. For Haiku, Sonnet and Opus, it suggests delegating to a subagent. These mappings are approximations based on keywords and word counts, and you can change them in `router-map.json`.
+
+### Can a Claude Code hook switch the model?
+
+The claude-code-model-advisor hook cannot switch the model of a running session. It sends advice to Claude as extra context next to the prompt. For prompts about strategy or trade-offs, it can suggest considering Claude Code's `/model` command. If you want automatic switching, see [Similar projects](#similar-projects).
+
+### Does claude-code-model-advisor need an API key or a proxy?
+
+No. The claude-code-model-advisor hook runs locally, with no proxy, no API key, no network calls and no runtime dependencies. It classifies prompts without calling a language model. If you give the report sample to an external model as a judge, that model receives the prompts and answers in the sample.
+
+### Why does claude-code-model-advisor show no advice after installation?
+
+The default phase is `observe`, which logs activity and shows no advice. To start the experiment, change `"phase": "observe"` to `"phase": "trial"` in `~/.claude/model-router/config.json`, and check that you added the hook block printed by the installer to `~/.claude/settings.json`. In the `trial` phase, the control group still receives no advice. The hook also stays silent on short, context-dependent prompts.
+
+### Does model advice improve answers or reduce costs in Claude Code?
+
+This has not been shown. In the author's trial of claude-code-model-advisor, up to 28 December 2026, 62 prompts were eligible and 29 had advice shown. 40 answers were scorable, 19 with advice and 21 without. Two passes by an AI judge scored them on a scale from 1 to 4: one put the advice group behind by 0.04 points, the other put it ahead by 0.16. Savings have not been measured, and the effect on answer quality is unknown.
+
+### Does claude-code-model-advisor store my prompts?
+
+The claude-code-model-advisor hook log never stores the prompt text. It stores a SHA-256 hash of each prompt and metadata. The hash of a short or predictable prompt can be guessed by trial. The report files do contain prompts and Claude's answers in clear text; they are created with owner-only permissions (0600), and you should not commit them.
+
+### Does claude-code-model-advisor work on Windows, macOS or Linux?
+
+claude-code-model-advisor runs on macOS and Linux with Python 3.11 or later, and does not support Windows. Use in real sessions has been tested on macOS; on Linux, the automated tests have run.
+
+### How do I turn off or uninstall claude-code-model-advisor?
+
+Set `MODEL_ROUTER_DISABLE=1` to turn off claude-code-model-advisor for one environment; nothing is logged while it is disabled. To uninstall, remove the hook block from `~/.claude/settings.json`, then run `python3 install.py --uninstall`. Your configuration, exclusions, logs and reports remain, and you can delete them by hand.
+
 ## Development
 
 ```sh
@@ -321,6 +357,10 @@ python3 -I purity.py .
 
 `purity.py` scans the tree for personal paths and tokens, using the generic rules in `.purity-terms`.
 Keep project-specific terms in a file outside the repo and pass it with `--extra FILE` or `PURITY_EXTRA`: one plain term per line, no regular expressions.
+
+## How to cite
+
+To cite claude-code-model-advisor, use the "Cite this repository" link in the About section of the repository, or see [CITATION.cff](CITATION.cff).
 
 ## License
 
