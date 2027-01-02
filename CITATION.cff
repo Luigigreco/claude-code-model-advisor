@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use claude-code-model-advisor in your work, please cite it as below."
+type: software
+title: "claude-code-model-advisor: a Claude Code hook that suggests a model and effort level, with a randomized control group"
+authors:
+  - family-names: Greco
+    given-names: Luigi
+version: "0.0.1"
+date-released: 2027-01-01
+url: "https://github.com/Luigigreco/claude-code-model-advisor"
+repository-code: "https://github.com/Luigigreco/claude-code-model-advisor"
+license: MIT
+keywords:
+  - Claude Code
+  - model selection
+  - LLM evaluation
+  - control group
